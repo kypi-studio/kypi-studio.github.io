@@ -9,7 +9,15 @@
 <p>Moonpour is a game by Kypi Studio (“we”). This page explains what the game collects, why, and what choices you have.</p>
 
 <h2>1. Data we collect ourselves</h2>
-<p>None. Moonpour has no accounts and does not ask for your name, email, phone number or location. Your progress, items, tea leaves and settings (sound, music, vibration) are stored only on your device and are not sent to any server of ours. Uninstalling the game or clearing its app data in the device settings deletes this data.</p>
+<p>Moonpour has no accounts and does not ask for your name, email, phone number or location. Your progress, items, tea leaves and settings (sound, music, vibration) are stored only on your device and are not sent to any server of ours. Uninstalling the game or clearing its app data in the device settings deletes this data.</p>
+<p>To know whether the game runs well and which levels are too hard, the game uses <strong>Google Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong> to send information that is not linked to your name or email:</p>
+<ul>
+<li>play events: which level you start / win / leave, number of pours, use of Hint / Undo / extra bottle, time spent on that level; opening the map or the tea porch;</li>
+<li>ad events: whether an ad loaded or failed, was watched to the end or closed early;</li>
+<li>crash reports when the game closes unexpectedly (device model, OS, game version, error log);</li>
+<li>a random installation ID created by Firebase (to count players), general device information and an approximate country / city location derived from the IP address.</li>
+</ul>
+<p>This data is processed by Google for us under the <a href="https://firebase.google.com/support/privacy">Firebase privacy policy</a>. We only look at aggregated numbers to improve the game; we do not sell it or use it to identify you.</p>
 
 <h2>2. Advertising (Google AdMob)</h2>
 <p>The game has rewarded ads: an ad only plays when you choose “Watch ad” to receive an item. Ads are served by Google AdMob. To show and measure ads, AdMob may collect:</p>
@@ -26,6 +34,7 @@
 <li>In the European Economic Area, the UK and Switzerland, the game asks for your consent before data is used for personalised ads; you can change it any time in Settings → “Privacy (ads)”.</li>
 <li>On Android you can delete or reset your advertising ID in the device Settings → Privacy → Ads. On iOS you can decline tracking when asked.</li>
 <li>Watching ads is never required to play.</li>
+<li>In regions that require consent (EEA, UK, Switzerland), Firebase Analytics does not store identifiers until you agree.</li>
 </ul>
 
 <h2>4. Children</h2>
