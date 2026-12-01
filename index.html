@@ -1,11 +1,217 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kypi Studio</title><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<h1>Kypi Studio</h1>
-<p>Một studio nhỏ ở Việt Nam làm trò chơi thư thả cho điện thoại.<br><span class="muted">A small studio in Vietnam making relaxing mobile games.</span></p>
-<div class="card"><h2 style="margin-top:0">Moonpour</h2>
-<p>Rót nước phân màu dưới trăng, pha trà mời khách ghé hiên nhà quê.<br><span class="muted">Sort colored water under the moon and brew tea for guests on a Vietnamese porch.</span></p>
-<nav><a href="moonpour/privacy.html">Chính sách riêng tư</a><a href="moonpour/privacy-en.html">Privacy Policy</a></nav></div>
-<p class="muted">Liên hệ / Contact: <a href="mailto:kypi.studio@gmail.com">kypi.studio@gmail.com</a></p>
-</main></body></html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kypi Studio</title>
+<meta name="description" content="Kypi Studio — một studio game nhỏ ở Việt Nam làm trò chơi thư thả cho điện thoại. A small Vietnamese studio making calm mobile games.">
+<meta property="og:title" content="Kypi Studio">
+<meta property="og:description" content="Calm mobile games with a Vietnamese heart.">
+<meta property="og:image" content="https://kypistudio.com/assets/moonpour/feature.jpg">
+<meta property="og:url" content="https://kypistudio.com/">
+<link rel="icon" href="assets/moonpour/icon64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>
+(function(){
+  var l = null;
+  try { l = localStorage.getItem("lang"); } catch (e) {}
+  var q = (location.search.match(/[?&]lang=(vi|en)/) || [])[1];
+  if (q) l = q;
+  if (l !== "vi" && l !== "en") l = /^vi\b/i.test(navigator.language || "") ? "vi" : "en";
+  document.documentElement.setAttribute("data-lang", l);
+  document.documentElement.lang = l;
+})();
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2b2a6e"/><path d="M19.5 8.5a8 8 0 1 0 4 14.6A9.5 9.5 0 0 1 19.5 8.5z" fill="#e8a33d"/><circle cx="23" cy="10" r="1.6" fill="#fff"/></svg>
+      Kypi Studio
+    </a>
+    <nav>
+      <a href="#games"><span lang="vi">Trò chơi</span><span lang="en">Games</span></a>
+      <a href="#values"><span lang="vi">Cách chúng tôi làm</span><span lang="en">How we make games</span></a>
+      <a href="#about"><span lang="vi">Về studio</span><span lang="en">About</span></a>
+      <a href="#contact"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="vi">VI</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+      <span class="eyebrow"><span lang="vi">Studio game độc lập · Việt Nam</span><span lang="en">Independent game studio · Vietnam</span></span>
+      <h1><span lang="vi">Trò chơi thư thả, mang hồn Việt.</span><span lang="en">Calm games with a Vietnamese heart.</span></h1>
+      <p>
+        <span lang="vi">Kypi Studio là một studio nhỏ làm trò chơi cho điện thoại: dễ chơi, nhẹ nhàng, đẹp để ngắm, và kể những câu chuyện quen thuộc của làng quê Việt Nam.</span>
+        <span lang="en">Kypi Studio is a small studio making mobile games that are easy to pick up, gentle to play, lovely to look at, and full of the everyday stories of the Vietnamese countryside.</span>
+      </p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#games"><span lang="vi">Xem Moonpour</span><span lang="en">Meet Moonpour</span> →</a>
+        <a class="btn btn-ghost" href="#contact"><span lang="vi">Liên hệ</span><span lang="en">Get in touch</span></a>
+      </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="phone">
+          <img lang="vi" src="assets/moonpour/map_vi.jpg" alt="" width="390" height="844">
+          <img lang="en" src="assets/moonpour/map_en.jpg" alt="" width="390" height="844">
+        </div>
+        <img class="badge" src="assets/moonpour/icon.png" alt="" width="92" height="92">
+      </div>
+    </div>
+  </section>
+
+  <section id="games" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="section-title"><span lang="vi">Trò chơi</span><span lang="en">Our games</span></h2>
+      <p class="section-lead"><span lang="vi">Trò chơi đầu tay của chúng tôi.</span><span lang="en">Our first game.</span></p>
+
+      <article class="game">
+        <div class="game-banner"><img src="assets/moonpour/feature.jpg" alt="Moonpour" width="1024" height="500"></div>
+        <div class="game-body">
+            <div class="game-head">
+              <img src="assets/moonpour/icon.png" alt="" width="84" height="84">
+              <div>
+                <h3>Moonpour</h3>
+                <div class="tag"><span lang="vi">Giải đố rót nước · Thư giãn</span><span lang="en">Water-sort puzzle · Relaxing</span></div>
+              </div>
+            </div>
+            <p class="lead">
+              <span lang="vi">Rót nước phân màu dưới trăng, pha trà mời khách ghé hiên nhà quê.</span>
+              <span lang="en">Sort colored water by moonlight and brew tea for the guests who visit your countryside porch.</span>
+            </p>
+            <div class="game-info"><div>
+            <ul class="feats">
+              <li><span class="dot">✦</span><span><span lang="vi"><b>142 màn</b> qua 11 chương, đi đò đêm từ bến này sang bến khác.</span><span lang="en"><b>142 levels</b> across 11 chapters, drifting by night boat from one river stop to the next.</span></span></li>
+              <li><span class="dot">✦</span><span><span lang="vi"><b>Bình đặc biệt</b>: sương che, khăn lụa, vỏ đất nung, mành tre có khóa, tranh cuộn…</span><span lang="en"><b>Special bottles</b>: mist, silk scarves, clay shells, locked bamboo blinds, hanging scrolls…</span></span></li>
+              <li><span class="dot">✦</span><span><span lang="vi"><b>Hiên trà</b>: 7 vị khách làng quê ghé chơi, kể chuyện và để lại kỷ vật.</span><span lang="en"><b>The tea porch</b>: 7 village guests drop by, share their stories and leave keepsakes.</span></span></li>
+              <li><span class="dot">✦</span><span><span lang="vi"><b>Không ép quảng cáo</b>: chỉ xem khi bạn tự chọn để nhận thưởng.</span><span lang="en"><b>No forced ads</b>: watch one only when you choose to, for a reward.</span></span></li>
+            </ul>
+            </div><div class="game-side">
+            <div class="stores">
+              <span class="store" aria-disabled="true"><small><span lang="vi">Sắp có trên</span><span lang="en">Coming soon to</span></small><strong>Google Play</strong></span>
+              <span class="store" aria-disabled="true"><small><span lang="vi">Sắp có trên</span><span lang="en">Coming soon to</span></small><strong>App Store</strong></span>
+            </div>
+            <div class="links">
+              <a href="moonpour/privacy.html" lang="vi">Chính sách riêng tư</a>
+              <a href="moonpour/privacy-en.html" lang="en">Privacy Policy</a>
+            </div>
+            </div></div>
+          <div class="shots">
+            <img lang="vi" src="assets/moonpour/01_hub_vi.jpg" alt="Màn hình chính Moonpour" loading="lazy" width="540" height="960">
+            <img lang="en" src="assets/moonpour/01_hub_en.jpg" alt="Moonpour home screen" loading="lazy" width="540" height="960">
+            <img lang="vi" src="assets/moonpour/02_level_vi.jpg" alt="Một màn chơi rót nước" loading="lazy" width="540" height="960">
+            <img lang="en" src="assets/moonpour/02_level_en.jpg" alt="A water-sort level" loading="lazy" width="540" height="960">
+            <img lang="vi" src="assets/moonpour/04_porch_vi.jpg" alt="Hiên trà và khách ghé chơi" loading="lazy" width="540" height="960">
+            <img lang="en" src="assets/moonpour/04_porch_en.jpg" alt="The tea porch with a guest" loading="lazy" width="540" height="960">
+            <img lang="vi" src="assets/moonpour/06_shelf_vi.jpg" alt="Kệ kỷ vật" loading="lazy" width="540" height="960">
+            <img lang="en" src="assets/moonpour/06_shelf_en.jpg" alt="The keepsake shelf" loading="lazy" width="540" height="960">
+          </div>
+        </div>
+      </article>
+
+      <div class="soon">
+        <div class="ic">🌱</div>
+        <div>
+          <b><span lang="vi">Sắp ra mắt</span><span lang="en">More on the way</span></b><br>
+          <span lang="vi">Chúng tôi đang làm thêm vài trò chơi và ứng dụng nhỏ. Hẹn bạn sớm.</span>
+          <span lang="en">We're working on a few more games and small apps. See you soon.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="wrap">
+      <h2 class="section-title"><span lang="vi">Cách chúng tôi làm game</span><span lang="en">How we make games</span></h2>
+      <p class="section-lead"><span lang="vi">Ba điều chúng tôi giữ trong mọi trò chơi.</span><span lang="en">Three things we keep in every game.</span></p>
+      <div class="values">
+        <div class="value">
+          <div class="ic" style="background:#eef0ff">🍵</div>
+          <h3><span lang="vi">Thư thả</span><span lang="en">Calm</span></h3>
+          <p><span lang="vi">Không đồng hồ đếm ngược, không áp lực. Chơi vài phút lúc rảnh hay cả buổi tối đều dễ chịu.</span><span lang="en">No ticking clocks, no pressure. A few spare minutes or a whole evening, it always feels easy.</span></p>
+        </div>
+        <div class="value">
+          <div class="ic" style="background:#fff3df">🏮</div>
+          <h3><span lang="vi">Hồn Việt</span><span lang="en">Vietnamese at heart</span></h3>
+          <p><span lang="vi">Đèn lồng, bến đò, hiên nhà, chén trà. Hình ảnh và câu chuyện lấy từ làng quê Việt Nam, kể cho người chơi khắp nơi.</span><span lang="en">Lanterns, ferry stops, porches and tea cups. Art and stories drawn from the Vietnamese countryside, told for players everywhere.</span></p>
+        </div>
+        <div class="value">
+          <div class="ic" style="background:#e9f7ef">🤝</div>
+          <h3><span lang="vi">Tôn trọng người chơi</span><span lang="en">Fair to players</span></h3>
+          <p><span lang="vi">Không ép xem quảng cáo, không bắt trả tiền để thắng. Bạn tự chọn nhịp chơi của mình.</span><span lang="en">No forced ads and no paying to win. You play at your own pace.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="section-title"><span lang="vi">Về studio</span><span lang="en">About the studio</span></h2>
+        <p class="quote"><span lang="vi">“Những trò chơi nhỏ, làm chậm và kỹ, để bạn có một khoảng nghỉ dễ chịu trong ngày.”</span><span lang="en">“Small games, made slowly and carefully, to give you a gentle break in your day.”</span></p>
+      </div>
+      <div>
+        <p><span lang="vi">Kypi Studio là một studio độc lập nhỏ ở Việt Nam. Chúng tôi chăm chút từng chi tiết, từ ý tưởng, màn chơi đến hình ảnh và âm thanh.</span><span lang="en">Kypi Studio is a small independent studio based in Vietnam. We care about every detail, from the first idea and the levels to the art and sound.</span></p>
+        <p><span lang="vi">Chúng tôi tin một trò chơi hay không cần ồn ào: chỉ cần dễ hiểu, đẹp để ngắm, và có chút gì đó khiến bạn muốn quay lại. Mỗi trò chơi của chúng tôi mang theo một góc nhỏ của Việt Nam.</span><span lang="en">We believe a good game doesn't need to be loud: it just needs to be easy to understand, lovely to look at, and have a little something that brings you back. Each of our games carries a small corner of Vietnam with it.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:24px">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2><span lang="vi">Liên hệ</span><span lang="en">Say hello</span></h2>
+          <p><span lang="vi">Góp ý, báo lỗi, hợp tác hay chỉ muốn chào một tiếng, chúng tôi đều vui được nghe.</span><span lang="en">Feedback, bug reports, partnerships or just a hello, we'd love to hear from you.</span></p>
+        </div>
+        <a class="btn" href="mailto:kypi.studio@gmail.com">kypi.studio@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kypi Studio</span>
+    <nav>
+      <a href="moonpour/privacy.html" lang="vi">Moonpour · Chính sách riêng tư</a>
+      <a href="moonpour/privacy-en.html" lang="en">Moonpour · Privacy Policy</a>
+      <a href="mailto:kypi.studio@gmail.com">kypi.studio@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btns = document.querySelectorAll(".lang button");
+  function mark(){
+    var cur = root.getAttribute("data-lang");
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-set") === cur ? "true" : "false"); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var l = b.getAttribute("data-set");
+      root.setAttribute("data-lang", l);
+      root.lang = l;
+      try { localStorage.setItem("lang", l); } catch (e) {}
+      mark();
+    });
+  });
+  mark();
+})();
+</script>
+</body>
+</html>
