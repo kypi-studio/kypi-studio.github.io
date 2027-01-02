@@ -14,6 +14,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 .app{max-width:1120px;margin:auto}
 .stage{position:sticky;top:0;z-index:5;background:#040b1a;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;display:grid;gap:6px;justify-items:center}
+/* Trình duyệt trong ứng dụng (Telegram…) chừa khoảng dưới thanh địa chỉ nổi: che khoảng đó để nội dung cuộn không lộ ra. */
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:240px;background:inherit;pointer-events:none}
 .screen{position:relative;height:46svh;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#030914}
 .screen canvas{width:100%;height:100%;display:block}
 .big{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(4,12,30,.72);display:grid;place-items:center}
@@ -48,7 +50,7 @@ textarea{resize:vertical;display:block}::placeholder{color:#8ba3c4}
 .hint{font-size:14px;color:var(--dim);margin:10px 0}.hint a{color:var(--sky)}.note{background:var(--field);border-radius:var(--r);padding:10px 12px;margin:12px 0 0}
 progress{width:100%;height:10px;accent-color:var(--sun)}#busy p{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
 #doneText{margin:14px 0 0}
-@media(min-width:860px){.how.three{grid-template-columns:1.3fr 1fr 1.1fr}.how.three select:first-child{grid-column:auto}html{scroll-padding-top:20px}.app{display:grid;grid-template-columns:minmax(340px,46%) 1fr;gap:32px;align-items:start}.stage{height:100svh;align-content:center;background:none;padding:20px}.screen{height:min(calc(100svh - 110px),calc(46vw*1.6))}.panel{padding:36px 24px 60px 0}}
+@media(min-width:860px){.how.three{grid-template-columns:1.3fr 1fr 1.1fr}.how.three select:first-child{grid-column:auto}html{scroll-padding-top:20px}.app{display:grid;grid-template-columns:minmax(340px,46%) 1fr;gap:32px;align-items:start}.stage{height:100svh;align-content:center;background:none;padding:20px}.stage::before{display:none}.screen{height:min(calc(100svh - 110px),calc(46vw*1.6))}.panel{padding:36px 24px 60px 0}}
 .studio{margin:0 0 6px!important;font-size:14px}.studio a{color:var(--dim)}
 .beta{font:700 13px/1 "Be Vietnam Pro",sans-serif;color:#1b1600;background:var(--sun);border-radius:6px;padding:4px 8px;vertical-align:middle}
 .more{border-top:1px solid var(--edge)}.promo{display:block;padding:12px 14px;margin-top:10px;border:1px solid var(--edge);border-radius:var(--r);background:var(--raise);text-decoration:none}.promo:hover{border-color:var(--sky)}.promo b{display:block;color:var(--text)}.promo span{font-size:14px;color:var(--dim)}
