@@ -3,7 +3,7 @@ import { Scene, loadFlags, loadBorder, fmt } from './scene.js';
 import { buildTimeline, MODES, modeOf } from './timeline.js';
 import { loadPlaces, search, searchOnline, parseRoute, country } from './places.js';
 import { canExport, decodeAudio, mixAudio, exportVideo } from './media.js';
-import { isNative, saveToPhotos, shareFile } from './native.js';
+import { isNative, isAndroid, saveToPhotos, shareFile, keepAwake } from './native.js';
 
 const $ = id => document.getElementById(id), KEY = 'travelrecap.v1', FPS = 30;
 const SAMPLE = 'Hà Nội → TP.HCM x2 T1 → Ninh Bình (ô tô) x1 T2 → Đà Nẵng T4 → Hội An (ô tô) → Hà Nội → Bangkok x1 T6 → Tokyo T9 → Seoul → Hà Nội → Paris T12 → London → Hà Nội';
@@ -120,6 +120,7 @@ $('make').onclick = async () => {
   stop(); clearResult(); note(''); const ctl = exporting = new AbortController(), W = P.res, H = W * 16 / 9, view = $('view'); let lock = null;
   const panel = [...document.querySelectorAll('.panel button,.panel input,.panel select,.panel textarea,.transport *')].filter(x => x.id !== 'cancel' && !x.disabled); panel.forEach(x => x.disabled = true);
   $('make').hidden = true; $('busy').hidden = false; $('big').hidden = true; $('bar').value = 0; $('pct').textContent = 'Đang chuẩn bị…';
+  keepAwake(true);
   try { lock = await navigator.wakeLock?.request('screen'); } catch {}
   const t0 = performance.now();
   try {
@@ -132,15 +133,15 @@ $('make').onclick = async () => {
     $('save').href = result.url; $('save').download = name; $('share').hidden = !isNative && !navigator.canShare?.({ files: [result.file] });
     $('doneText').textContent = `Video đã xong: ${mmss(T.total)}, ${(blob.size / 1e6).toFixed(1)} MB.${silent ? ' Trình duyệt này không ghi được âm thanh nên video không có tiếng.' : ''}`; $('done').hidden = false;
   } catch (e) { if (e.name !== 'AbortError') { console.error(e); note('Chưa xuất được video. ' + e.message); $('note').scrollIntoView({ block: 'center' }); } }
-  finally { lock?.release?.(); exporting = null; panel.forEach(x => x.disabled = false); view.width = 720; view.height = 1280; $('make').hidden = false; $('busy').hidden = true; $('big').hidden = false; dirty = true; }
+  finally { lock?.release?.(); keepAwake(false); exporting = null; panel.forEach(x => x.disabled = false); view.width = 720; view.height = 1280; $('make').hidden = false; $('busy').hidden = true; $('big').hidden = false; dirty = true; }
 };
 $('cancel').onclick = () => exporting?.abort();
 if (isNative) { // trong ứng dụng: lưu thẳng vào Ảnh, chia sẻ bằng bảng của hệ thống
   $('studio').remove(); $('more').remove(); // phần giới thiệu chỉ dành cho trang web
-  const save = $('save'), share = $('share'); save.textContent = 'Lưu vào Ảnh'; save.className = 'cta native'; save.setAttribute('role', 'button'); share.textContent = 'Chia sẻ'; share.className = 'soft'; save.after(share);
+  const save = $('save'), share = $('share'); save.textContent = isAndroid ? 'Lưu vào thư viện' : 'Lưu vào Ảnh'; save.className = 'cta native'; save.setAttribute('role', 'button'); share.textContent = 'Chia sẻ'; share.className = 'soft'; save.after(share);
   let busy = false;
   const run = async (fn, ok, fail) => { if (busy || !result) return; busy = true; save.style.opacity = share.style.opacity = .5; try { await fn(result.file); if (ok) $('doneText').textContent = ok; } catch (e) { if (!/cancel/i.test(e.message || '')) { console.error(e); $('doneText').textContent = e.code === 'accessDenied' ? 'Ứng dụng chưa được phép lưu vào Ảnh. Hãy bật quyền trong Cài đặt, hoặc dùng nút Chia sẻ.' : `${fail} ${e.message || ''}`; } } finally { busy = false; save.style.opacity = share.style.opacity = ''; } };
-  save.onclick = e => { e.preventDefault(); run(saveToPhotos, 'Đã lưu video vào Ảnh.', 'Chưa lưu được video.'); };
+  save.onclick = e => { e.preventDefault(); run(saveToPhotos, isAndroid ? 'Đã lưu video vào thư viện, thư mục Globetrace.' : 'Đã lưu video vào Ảnh.', 'Chưa lưu được video.'); };
   share.onclick = () => run(shareFile, '', 'Chưa chia sẻ được video.');
 } else $('share').onclick = () => navigator.share({ files: [result.file] }).catch(() => {});
 addEventListener('beforeunload', e => { if (exporting) e.preventDefault(); });

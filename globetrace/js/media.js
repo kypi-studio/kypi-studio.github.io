@@ -31,11 +31,21 @@ async function introFrames(file, times, W, H) {
   return new CanvasSink(track, { width: W, height: H, fit: 'cover', poolSize: 2 }).canvasesAtTimestamps(times);
 }
 
+// High nén đẹp nhất; nhiều máy Android chỉ có bộ mã hóa Main hoặc Baseline.
+async function pickH264(W, H, bitrate) {
+  const level = H >= 1920 ? '28' : '1f';
+  for (const fullCodecString of [undefined, 'avc1.4d00' + level, 'avc1.4200' + level]) {
+    const more = fullCodecString ? { fullCodecString } : {};
+    if (await canEncodeVideo('avc', { width: W, height: H, bitrate, ...more })) return more;
+  }
+  return null;
+}
+
 export async function exportVideo({ T, W, H, fps, renderFrame, prepare, introFile, audio, canvas, onProgress, signal }) {
   const bitrate = H >= 1920 ? 14e6 : 8e6;
-  if (!(await canEncodeVideo('avc', { width: W, height: H, bitrate }))) throw new Error('Trình duyệt không xuất được MP4 ở độ phân giải này. Hãy thử 720p, hoặc dùng Chrome, Edge hay Safari mới.');
+  const h264 = await pickH264(W, H, bitrate); if (!h264) throw new Error('Trình duyệt không xuất được MP4 ở độ phân giải này. Hãy thử 720p, hoặc dùng Chrome, Edge hay Safari mới.');
   const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: new BufferTarget() });
-  const video = new CanvasSource(canvas, { codec: 'avc', bitrate, keyFrameInterval: 2 }); output.addVideoTrack(video, { frameRate: fps });
+  const video = new CanvasSource(canvas, { codec: 'avc', bitrate, keyFrameInterval: 2, ...h264 }); output.addVideoTrack(video, { frameRate: fps });
   let sound = null, silent = false;
   if (audio) { const codec = await getFirstEncodableAudioCodec(['aac', 'opus'], { numberOfChannels: 2, sampleRate: RATE, bitrate: 192000 }); if (codec) { sound = new AudioBufferSource({ codec, bitrate: 192000 }); output.addAudioTrack(sound); } else silent = true; }
   const total = Math.ceil(T.total * fps), nIntro = introFile ? Math.min(total, Math.ceil((T.intro + .4) * fps)) : 0;
