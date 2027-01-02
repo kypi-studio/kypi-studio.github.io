@@ -1,0 +1,9 @@
+Globetrace - nguồn dữ liệu và thư viện
+
+Ảnh vệ tinh: NASA Earth Observatory, Blue Marble Next Generation (7/2004).
+Địa điểm: GeoNames (geonames.org), CC BY 4.0, có chỉnh sửa và bổ sung tên tiếng Việt.
+Đường biên: Natural Earth, phạm vi công cộng.
+Tìm kiếm trực tuyến: Photon (komoot), dữ liệu (c) OpenStreetMap contributors, ODbL.
+Cờ: flag-icons, MIT (assets/flags/LICENSE.txt).
+Phông: Be Vietnam Pro, Space Grotesk, SIL OFL 1.1 (assets/fonts/LICENSE.txt).
+Xuất MP4: Mediabunny, MPL-2.0 (vendor/mediabunny.LICENSE.txt), mã nguồn tại github.com/Vanilagy/mediabunny.

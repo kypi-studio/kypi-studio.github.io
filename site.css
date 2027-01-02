@@ -120,3 +120,26 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   .contact{padding:32px 24px}
   .soon{padding:22px}
 }
+
+/* Beneath the Ebb: dusk over the water, pixel art stays sharp */
+.game.ebb{--mp-bg:#14142b;--mp-bg-2:#1f3a52;--mp-ink:#f3eee6;--mp-ink-2:#b9c6d8;--mp-gold:#f6b26b;margin-top:28px}
+.ebb .game-banner img,.ebb .game-head img{image-rendering:pixelated}
+.ebb .game-info{align-items:center}.ebb .lead,.ebb .stores{margin:0}
+
+/* Globetrace */
+.game.app{--mp-bg:#071226;--mp-bg-2:#12305c;--mp-ink:#eef5ff;--mp-ink-2:#a9bfdc;--mp-gold:#fff;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:44px 40px}
+.app-head{display:flex;align-items:center;gap:16px}
+.app-head img{border-radius:17px;width:72px;height:72px}
+.app-head h3{margin:0;font-size:1.8rem;letter-spacing:-.02em;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.app-head .tag{font-size:.9rem;color:var(--mp-ink-2)}
+.beta{font-size:.8rem;letter-spacing:0;line-height:1;background:#ffd447;color:#1b1600;border-radius:7px;padding:5px 9px}
+.btn-app{background:#ffd447;color:#1b1600;margin-top:8px}
+.app-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.app-shots img{border-radius:14px;width:100%;height:auto}
+.top,.game,section{scroll-margin-top:80px}
+@media (max-width:860px){
+  .game.app{grid-template-columns:1fr;gap:26px;padding:30px 22px}
+  .app-head{gap:12px}.app-head img{width:60px;height:60px;border-radius:14px}.app-head h3{font-size:1.45rem;gap:8px;flex-wrap:nowrap}
+  .app-shots{gap:8px}.app-shots img{border-radius:10px}
+  .ebb .game-info{gap:18px}
+}

@@ -1,0 +1,54 @@
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/fonts/bvp-latin-500.woff2);unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/fonts/bvp-latin-ext-500.woff2);unicode-range:U+104-107,U+10C-10F,U+112-127,U+12A-167,U+16A-19F,U+1A2-1AE,U+1B1-2AF}
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(assets/fonts/bvp-vietnamese-500.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303,U+309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/fonts/bvp-latin-700.woff2);unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/fonts/bvp-latin-ext-700.woff2);unicode-range:U+104-107,U+10C-10F,U+112-127,U+12A-167,U+16A-19F,U+1A2-1AE,U+1B1-2AF}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(assets/fonts/bvp-vietnamese-700.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303,U+309,U+323,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url(assets/fonts/sg-latin.woff2);unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:"Space Grotesk";font-weight:300 700;src:url(assets/fonts/sg-vietnamese.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303,U+309,U+323,U+1EA0-1EF9,U+20AB}
+:root{color-scheme:dark;--ground:#071226;--raise:#0e1e3b;--field:#142849;--edge:#24406c;--text:#eef5ff;--dim:#a3b9d6;--sky:#6ccbff;--sun:#ffd447;--bad:#ff9a8f;--r:12px}
+html{scroll-padding-top:calc(46svh + 90px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--text);font:500 16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.app{max-width:1120px;margin:auto}
+.stage{position:sticky;top:0;z-index:5;background:#040b1a;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;display:grid;gap:6px;justify-items:center}
+.screen{position:relative;height:46svh;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#030914}
+.screen canvas{width:100%;height:100%;display:block}
+.big{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(4,12,30,.72);display:grid;place-items:center}
+.big svg{width:32px;fill:#fff}.playing .big{display:none}
+.loading{position:absolute;inset:auto 0 12%;text-align:center;margin:0;color:var(--dim);font-size:14px}
+.transport{display:flex;gap:10px;align-items:center;width:100%;max-width:420px}
+.icon{width:44px;height:44px;flex:none;border:0;background:none;padding:10px}.icon svg{width:24px;height:24px;fill:currentColor;display:block}
+input[type=range]{flex:1;min-width:0;accent-color:var(--sky);height:32px}
+output{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:82px;text-align:right}
+.panel{padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+h1{font:700 26px/1.2 "Space Grotesk",sans-serif;margin:0}header p{margin:4px 0 0;color:var(--dim)}
+h2{font-size:18px;margin:0 0 12px}
+.block{padding:24px 0;border-bottom:1px solid var(--edge)}.last{border:0}
+#stops{list-style:none;margin:0 0 12px;padding:0}
+#stops li{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:center;padding:10px 0;position:relative}
+#stops li+li::before{content:"";position:absolute;left:13px;top:-12px;height:24px;border-left:2px solid var(--edge)}
+#stops img{width:28px;height:21px;border-radius:4px;position:relative;z-index:1}#stops .pin{width:14px;height:14px;border-radius:50%;background:var(--sky);margin:auto;position:relative;z-index:1}
+.name{min-width:0}.name b{display:block;overflow-wrap:anywhere}.name span{font-size:14px;color:var(--dim)}
+.acts{display:flex}.acts button{width:40px;height:44px;border:0;background:none;color:var(--dim);padding:0}.acts button:disabled{opacity:.25}.acts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.how{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.how.three select:first-child{grid-column:1/-1}.how select{text-overflow:ellipsis;min-height:40px;padding:6px 10px;font-size:15px}
+input:not([type=range],[type=checkbox],[type=radio]),select,textarea{width:100%;min-height:46px;background:var(--field);border:1px solid var(--edge);border-radius:var(--r);padding:10px 12px;font-size:16px}
+textarea{resize:vertical;display:block}::placeholder{color:#8ba3c4}
+.add{position:relative}#hits{position:absolute;z-index:4;left:0;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:var(--raise);border:1px solid var(--edge);border-radius:var(--r);box-shadow:0 14px 34px #020814;max-height:320px;overflow:auto}
+#hits button{width:100%;min-height:46px;border:0;border-radius:8px;background:none;text-align:left;padding:6px 10px}#hits button:hover,#hits button.on{background:var(--field)}#hits small{color:var(--dim);font-size:14px;margin-left:6px}#hits .web{color:var(--sky)}#hits p{margin:8px 10px;color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.soft{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:var(--r);border:1px solid var(--edge);background:var(--raise);color:var(--text);text-decoration:none;cursor:pointer;font-size:15px}.danger{color:var(--bad)}
+.cta{width:100%;min-height:54px;border:0;border-radius:var(--r);background:var(--sun);color:#1b1600;font-weight:700;font-size:17px}.cta.native{display:grid;place-items:center;text-decoration:none}.cta:disabled{opacity:.45;cursor:default}
+.block label{display:block;font-size:15px;color:var(--dim);margin-bottom:12px}.block label>input:not([type=checkbox]),.block label>select,.block label>textarea{margin-top:4px;color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.check{display:flex!important;gap:8px;align-items:center;min-height:46px}.check input{width:20px;height:20px;accent-color:var(--sky)}
+.file{display:flex;align-items:center;gap:8px;padding:8px 0}.file>div{flex:1;min-width:0}.file b{display:block}.file span{display:block;font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file label.soft{margin:0;color:var(--text)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg label{margin-bottom:14px}.seg input{position:absolute;opacity:0}.seg span{display:grid;place-items:center;min-height:46px;border:1px solid var(--edge);border-radius:var(--r);background:var(--raise);cursor:pointer}.seg input:checked+span{border-color:var(--sky);color:var(--text);background:var(--field)}.seg input:focus-visible+span{outline:2px solid var(--sky);outline-offset:2px}
+.hint{font-size:14px;color:var(--dim);margin:10px 0}.hint a{color:var(--sky)}.note{background:var(--field);border-radius:var(--r);padding:10px 12px;margin:12px 0 0}
+progress{width:100%;height:10px;accent-color:var(--sun)}#busy p{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+#doneText{margin:14px 0 0}
+@media(min-width:860px){.how.three{grid-template-columns:1.3fr 1fr 1.1fr}.how.three select:first-child{grid-column:auto}html{scroll-padding-top:20px}.app{display:grid;grid-template-columns:minmax(340px,46%) 1fr;gap:32px;align-items:start}.stage{height:100svh;align-content:center;background:none;padding:20px}.screen{height:min(calc(100svh - 110px),calc(46vw*1.6))}.panel{padding:36px 24px 60px 0}}
+.studio{margin:0 0 6px!important;font-size:14px}.studio a{color:var(--dim)}
+.beta{font:700 13px/1 "Be Vietnam Pro",sans-serif;color:#1b1600;background:var(--sun);border-radius:6px;padding:4px 8px;vertical-align:middle}
+.more{border-top:1px solid var(--edge)}.promo{display:block;padding:12px 14px;margin-top:10px;border:1px solid var(--edge);border-radius:var(--r);background:var(--raise);text-decoration:none}.promo:hover{border-color:var(--sky)}.promo b{display:block;color:var(--text)}.promo span{font-size:14px;color:var(--dim)}

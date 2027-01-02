@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Globetrace: tạo video hành trình trên bản đồ</title>
+<meta name="description" content="Nhập những nơi bạn đã đi, nhận video dọc 9:16 chạy trên bản đồ vệ tinh. Miễn phí, chạy ngay trên trình duyệt.">
+<meta name="theme-color" content="#071226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <section class="stage" aria-label="Xem trước">
+    <div class="screen"><canvas id="view" width="720" height="1280"></canvas><button id="big" class="big" aria-label="Phát"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></button><p id="loading" class="loading">Đang tải bản đồ…</p></div>
+    <div class="transport"><button id="play" class="icon" aria-label="Phát"></button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Thời điểm trong video"><output id="clock">0:00</output></div>
+  </section>
+
+  <section class="panel">
+    <header><p id="studio" class="studio"><a href="../">Kypi Studio</a></p><h1>Globetrace <small class="beta">Beta</small></h1><p id="sum"></p></header>
+
+    <div class="block">
+      <h2>Hành trình</h2>
+      <label class="check"><input id="showMonth" type="checkbox" role="switch"> Hiện tháng</label>
+      <ol id="stops"></ol>
+      <div class="add"><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Thêm điểm đến" placeholder="Thêm điểm đến, ví dụ Đà Nẵng"><ul id="hits" hidden></ul></div>
+      <div class="row"><button id="back" class="soft"></button><button id="openPaste" class="soft">Dán cả danh sách</button><button id="clear" class="soft danger">Xóa hết</button></div>
+      <div id="paste" hidden><textarea id="pasteText" rows="4" aria-label="Danh sách điểm đi" placeholder="Hà Nội → TP.HCM x3 T2 → Huế (tàu hỏa) T5 → Hà Nội"></textarea><p class="hint">x3 là đi về ba lượt, T5 là tháng 5. Ghi (ô tô), (tàu hỏa) hoặc (máy bay) nếu muốn chọn phương tiện. Danh sách mới sẽ thay danh sách hiện tại.</p><button id="doPaste" class="soft">Dùng danh sách này</button></div>
+      <p id="note" class="note" role="status" hidden></p>
+    </div>
+
+    <div class="block">
+      <h2>Nội dung video</h2>
+      <div class="two"><label>Tiêu đề<input id="title" maxlength="30"></label><label>Năm hoặc chữ lớn<input id="subtitle" maxlength="16"></label></div>
+      <label>Độ dài<select id="duration"><option value="0">Tự động</option><option value="30">30 giây</option><option value="45">45 giây</option><option value="60">60 giây</option><option value="90">90 giây</option></select></label>
+      <div class="file"><div><b>Video mở đầu</b><span id="introName">Không bắt buộc</span></div><label class="soft">Chọn<input id="introFile" type="file" accept="video/*" hidden></label><button id="introDel" class="soft danger" hidden>Bỏ</button></div>
+      <div id="introOpts" hidden><div class="two"><label>Lấy bao nhiêu giây<input id="introLen" type="number" min="1" max="15" step="0.5" inputmode="decimal"></label><label class="check"><input id="introSound" type="checkbox"> Giữ tiếng gốc</label></div><label>Chữ trên video mở đầu<textarea id="introText" rows="2" maxlength="60"></textarea></label></div>
+      <div class="file"><div><b>Nhạc nền</b><span id="musicName">Không bắt buộc</span></div><label class="soft">Chọn<input id="musicFile" type="file" accept="audio/*,video/mp4" hidden></label><button id="musicDel" class="soft danger" hidden>Bỏ</button></div>
+    </div>
+
+    <div class="block last">
+      <h2>Xuất video</h2>
+      <div class="seg" role="radiogroup" aria-label="Độ phân giải"><label><input type="radio" name="res" value="720"><span>720p, nhẹ hơn</span></label><label><input type="radio" name="res" value="1080"><span>1080p, nét hơn</span></label></div>
+      <button id="make" class="cta">Tạo video</button>
+      <div id="busy" hidden><progress id="bar" max="1" value="0"></progress><p><span id="pct"></span><button id="cancel" class="soft">Hủy</button></p><p class="hint">Giữ trang này mở tới khi xong.</p></div>
+      <div id="done" hidden><p id="doneText"></p><div class="row"><button id="share" class="cta">Chia sẻ hoặc lưu</button><a id="save" class="soft">Tải tệp MP4</a></div></div>
+      <p class="hint">Quãng đường là ước tính: máy bay tính theo đường chim bay, đường bộ và đường thủy cộng thêm một hệ số. Ảnh và nhạc của bạn không rời khỏi máy này.</p>
+      <p class="hint"><a href="CREDITS.txt">Nguồn dữ liệu</a></p>
+    </div>
+
+    <aside id="more" class="block last more">
+      <h2>Từ Kypi Studio</h2>
+      <p class="hint">Globetrace đang ở bản beta. Gặp lỗi hoặc muốn góp ý, hãy viết cho <a href="mailto:kypi.studio@gmail.com?subject=Globetrace">kypi.studio@gmail.com</a>.</p>
+      <a class="promo" href="../#moonpour"><b>Moonpour</b><span>Rót nước phân màu dưới trăng, pha trà mời khách.</span></a>
+      <a class="promo" href="../#beneath"><b>Beneath the Ebb</b><span>Mở tiệm ở xóm chài, lặn xuống hang tìm hàng.</span></a>
+    </aside>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
